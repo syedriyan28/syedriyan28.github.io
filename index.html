@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal website of Mohammed Syed Riyan — Software & Cybersecurity Engineer, BE Information Science at JNNCE Shimoga." />
+  <title>Mohammed Syed Riyan — Software &amp; Cybersecurity Engineer | JNNCE Shimoga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Mohammed Syed Riyan Home">
+        <span class="brand-badge has-photo" id="brand-avatar">
+          <img src="./assets/profile-photo.jpg" alt="Mohammed Syed Riyan" class="avatar-img" id="brand-photo" />
+          <span class="avatar-fallback" id="brand-initials" aria-hidden="true">MSR</span>
+        </span>
+        <span class="brand-name" id="brand-name">Mohammed Syed Riyan</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle dark/light theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-availability">Open to Cybersecurity, Cloud &amp; Software Engineering Opportunities</span>
+          </div>
+
+          <div class="hero-identity">
+            <div class="hero-avatar has-photo" id="hero-avatar">
+              <img src="./assets/profile-photo.jpg" alt="Mohammed Syed Riyan" class="avatar-img" id="hero-photo" />
+              <span class="avatar-fallback" id="hero-initials" aria-hidden="true">MSR</span>
+            </div>
+            <h1 class="hero-title">
+              Hi, I'm <span class="accent-text" id="hero-name">Mohammed Syed Riyan</span>.
+            </h1>
+          </div>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            Software &amp; Cybersecurity Engineer at <strong>JNNCE, Shimoga (VTU)</strong>
+          </p>
+          <p class="hero-description" id="hero-headline">
+            Information Science Engineer at JNNCE Shimoga focused on cybersecurity, ethical hacking, risk management, cloud computing, and AI.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <button type="button" class="btn btn-ghost" id="copy-email-hero">
+              <span id="copy-email-hero-label">Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Quick Profile Summary">
+          <div class="profile-card-header">
+            <div class="avatar-monogram has-photo" id="card-avatar">
+              <img src="./assets/profile-photo.jpg" alt="Mohammed Syed Riyan" class="avatar-img" id="card-photo" />
+              <span class="avatar-fallback" id="card-initials" aria-hidden="true">MSR</span>
+            </div>
+            <div>
+              <h2 class="profile-card-name" id="card-name">Mohammed Syed Riyan</h2>
+              <p class="profile-card-role" id="card-role">Software &amp; Cybersecurity Engineer · JNNCE, Shimoga (VTU)</p>
+            </div>
+          </div>
+
+          <dl class="highlights-list" id="highlights-list"></dl>
+
+          <div class="profile-card-links">
+            <a href="https://github.com/syedriyan28" id="card-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/syedriyan28" id="card-linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="./assets/Profile.pdf" id="card-resume" target="_blank" rel="noopener noreferrer">Resume</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 / About</span>
+          <h2>Engineering with clarity and craft</h2>
+        </div>
+
+        <div class="about-card">
+          <div id="about-paragraphs" class="about-paragraphs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 / Skills</span>
+          <h2>Technical toolkit</h2>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 / Certifications</span>
+          <h2>Verified credentials</h2>
+        </div>
+
+        <div class="certs-grid" id="certs-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 / Experience &amp; Education</span>
+          <h2>Background &amp; academics</h2>
+        </div>
+
+        <div class="timeline-group">
+          <h3 class="subsection-title">Experience</h3>
+          <div class="timeline" id="experience-timeline"></div>
+        </div>
+
+        <div class="timeline-group">
+          <h3 class="subsection-title">Education</h3>
+          <div class="timeline" id="education-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header projects-header">
+          <div>
+            <span class="section-kicker">05 / Projects</span>
+            <h2>Selected work</h2>
+          </div>
+          <div class="filter-group" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">06 / Contact</span>
+          <h2>Let's connect</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Direct details</h3>
+            <p class="contact-lead">
+              Whether you want to collaborate on a project, discuss cybersecurity or software engineering, or reach out professionally, feel free to send a note.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Email</span>
+                <div class="contact-value-row">
+                  <a href="mailto:mdsyedriyan28@gmail.com" id="contact-email-link">mdsyedriyan28@gmail.com</a>
+                  <button type="button" class="mini-btn" id="copy-email-contact">Copy</button>
+                </div>
+              </li>
+              <li>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919108942872" id="contact-phone-link">+91 9108942872</a>
+              </li>
+              <li>
+                <span class="contact-label">Location</span>
+                <span id="contact-location">Bengaluru &amp; Shivamogga, Karnataka, India</span>
+              </li>
+              <li>
+                <span class="contact-label">Profiles</span>
+                <div class="social-pills">
+                  <a href="https://github.com/syedriyan28" id="contact-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a href="https://www.linkedin.com/in/syedriyan28" id="contact-linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form-card" id="contact-form">
+            <h3>Quick message</h3>
+            <p class="form-hint">Opens your default email client with the message pre-filled.</p>
+
+            <div class="field">
+              <label for="sender-name">Your Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="Enter your name" required />
+            </div>
+
+            <div class="field">
+              <label for="sender-subject">Subject</label>
+              <input type="text" id="sender-subject" name="subject" placeholder="Project inquiry or collaboration" required />
+            </div>
+
+            <div class="field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Compose Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Mohammed Syed Riyan</span> · JNNCE, Shimoga.</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
