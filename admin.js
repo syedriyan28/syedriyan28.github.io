@@ -891,8 +891,10 @@
 
       const left = createEl("div");
       left.appendChild(createEl("strong", "", msg.subject || "(No subject)"));
-      const fromText = msg.email ? `From: ${msg.name} (${msg.email})` : `From: ${msg.name}`;
-      left.appendChild(createEl("div", "message-meta", fromText));
+      const metaParts = [`From: ${msg.name}`];
+      if (msg.phone) metaParts.push(`Phone: ${msg.phone}`);
+      if (msg.email) metaParts.push(`Email: ${msg.email}`);
+      left.appendChild(createEl("div", "message-meta", metaParts.join(" · ")));
 
       const dateStr = msg.createdAt ? new Date(msg.createdAt).toLocaleString() : "";
       head.appendChild(left);
@@ -910,6 +912,12 @@
         renderOverview();
       };
       actions.appendChild(toggleBtn);
+
+      if (msg.phone) {
+        const callLink = createEl("a", "mini-btn", "Call");
+        callLink.href = `tel:${msg.phone.replace(/\s+/g, "")}`;
+        actions.appendChild(callLink);
+      }
 
       if (msg.email) {
         const replyLink = createEl("a", "mini-btn", "Reply via Email");

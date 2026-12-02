@@ -458,11 +458,13 @@
 
   function buildMailtoUrl() {
     const name = $("sender-name")?.value.trim() || "Visitor";
+    const phone = $("sender-phone")?.value.trim() || "";
     const email = $("sender-email")?.value.trim() || "";
     const subject = $("sender-subject")?.value.trim() || "Website Inquiry";
     const message = $("sender-message")?.value.trim() || "";
+    const phoneLine = phone ? `\nPhone: ${phone}` : "";
     const emailLine = email ? `\nReply-to: ${email}` : "";
-    const body = `Hi ${data.shortName || data.name},\n\n${message}\n\nBest regards,\n${name}${emailLine}`;
+    const body = `Hi ${data.shortName || data.name},\n\n${message}\n\nBest regards,\n${name}${phoneLine}${emailLine}`;
     return `mailto:${encodeURIComponent(data?.contact?.email || "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -472,6 +474,7 @@
 
     if (mailtoBtn) {
       mailtoBtn.addEventListener("click", () => {
+        if (form && !form.reportValidity()) return;
         window.location.href = buildMailtoUrl();
         showToast("Opening your email client...");
       });
@@ -488,12 +491,18 @@
       }
 
       const name = $("sender-name").value.trim();
+      const phone = $("sender-phone")?.value.trim() || "";
       const email = $("sender-email")?.value.trim() || "";
       const subject = $("sender-subject").value.trim();
       const message = $("sender-message").value.trim();
 
+      if (!name || !phone || !subject || !message) {
+        showToast("Please fill in Name, Phone Number, Subject, and Message.");
+        return;
+      }
+
       if (store) {
-        const res = await store.addMessage({ name, email, subject, message });
+        const res = await store.addMessage({ name, phone, email, subject, message });
         if (res && res.rejected) {
           showToast(res.reason || "Incoming message requests are rejected.");
           return;

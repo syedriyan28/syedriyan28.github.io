@@ -284,8 +284,13 @@
 
             <div id="contact-form-fields">
               <div class="field">
-                <label for="sender-name">Your Name</label>
+                <label for="sender-name">Your Name <span aria-hidden="true">*</span></label>
                 <input type="text" id="sender-name" name="name" placeholder="Enter your name" required />
+              </div>
+
+              <div class="field">
+                <label for="sender-phone">Your Phone Number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="sender-phone" name="phone" placeholder="Enter your phone number" required />
               </div>
 
               <div class="field">
@@ -294,12 +299,12 @@
               </div>
 
               <div class="field">
-                <label for="sender-subject">Subject</label>
+                <label for="sender-subject">Subject <span aria-hidden="true">*</span></label>
                 <input type="text" id="sender-subject" name="subject" placeholder="Project inquiry or collaboration" required />
               </div>
 
               <div class="field">
-                <label for="sender-message">Message</label>
+                <label for="sender-message">Message <span aria-hidden="true">*</span></label>
                 <textarea id="sender-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
               </div>
 
@@ -323,8 +328,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=20261202_2"></script>
-  <script src="store.js?v=20261202_2"></script>
-  <script src="app.js?v=20261202_2"></script>
+  <script src="data.js?v=20261202_3"></script>
+  <script src="store.js?v=20261202_3"></script>
+  <script src="app.js?v=20261202_3"></script>
 </body>
 </html>

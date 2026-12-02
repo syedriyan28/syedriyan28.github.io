@@ -871,6 +871,10 @@ a {
   color: var(--text-muted);
 }
 
+.field label span {
+  color: #dc2626;
+}
+
 .field input,
 .field textarea {
   width: 100%;

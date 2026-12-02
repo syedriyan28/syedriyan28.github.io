@@ -171,6 +171,7 @@ const server = http.createServer(async (req, res) => {
       const entry = {
         id: String(msg.id || `msg_${Date.now()}`),
         name: String(msg.name || "").trim(),
+        phone: String(msg.phone || "").trim(),
         email: String(msg.email || "").trim(),
         subject: String(msg.subject || "").trim(),
         message: String(msg.message || "").trim(),

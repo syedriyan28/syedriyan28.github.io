@@ -406,6 +406,7 @@
     const msg = {
       id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       name: String(entry.name || "").trim(),
+      phone: String(entry.phone || "").trim(),
       email: String(entry.email || "").trim(),
       subject: String(entry.subject || "").trim(),
       message: String(entry.message || "").trim(),
