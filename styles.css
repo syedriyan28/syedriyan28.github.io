@@ -1042,6 +1042,30 @@ a {
   gap: 0.65rem;
 }
 
+.contact-rejected-box {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}
+
+[data-theme="dark"] .contact-rejected-box {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.14);
+}
+
+.contact-rejected-box strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.94rem;
+}
+
+.contact-rejected-box p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
 .footer-links {
   display: flex;
   align-items: center;

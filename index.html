@@ -282,31 +282,38 @@
 
           <form class="contact-form-card" id="contact-form">
             <h3>Quick message</h3>
-            <p class="form-hint">Send directly to the Admin Inbox, or open in your email client.</p>
+            <p class="form-hint" id="contact-form-hint">Send directly to the Admin Inbox, or open in your email client.</p>
 
-            <div class="field">
-              <label for="sender-name">Your Name</label>
-              <input type="text" id="sender-name" name="name" placeholder="Enter your name" required />
+            <div class="contact-rejected-box" id="contact-rejected-notice" hidden>
+              <strong>Requests Closed</strong>
+              <p id="contact-rejected-text">Incoming message requests are currently closed and rejected.</p>
             </div>
 
-            <div class="field">
-              <label for="sender-email">Your Email (Optional)</label>
-              <input type="email" id="sender-email" name="email" placeholder="you@example.com" />
-            </div>
+            <div id="contact-form-fields">
+              <div class="field">
+                <label for="sender-name">Your Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="Enter your name" required />
+              </div>
 
-            <div class="field">
-              <label for="sender-subject">Subject</label>
-              <input type="text" id="sender-subject" name="subject" placeholder="Project inquiry or collaboration" required />
-            </div>
+              <div class="field">
+                <label for="sender-email">Your Email (Optional)</label>
+                <input type="email" id="sender-email" name="email" placeholder="you@example.com" />
+              </div>
 
-            <div class="field">
-              <label for="sender-message">Message</label>
-              <textarea id="sender-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
-            </div>
+              <div class="field">
+                <label for="sender-subject">Subject</label>
+                <input type="text" id="sender-subject" name="subject" placeholder="Project inquiry or collaboration" required />
+              </div>
 
-            <div class="contact-form-actions">
-              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-              <button type="button" class="btn btn-secondary btn-full" id="compose-mailto-btn">Open in Email Client</button>
+              <div class="field">
+                <label for="sender-message">Message</label>
+                <textarea id="sender-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <div class="contact-form-actions">
+                <button type="submit" class="btn btn-primary btn-full" id="send-message-btn">Send Message</button>
+                <button type="button" class="btn btn-secondary btn-full" id="compose-mailto-btn">Open in Email Client</button>
+              </div>
             </div>
           </form>
         </div>

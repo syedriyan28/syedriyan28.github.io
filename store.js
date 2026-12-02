@@ -44,6 +44,11 @@
     merged.contact = isPlainObject(merged.contact) ? merged.contact : {};
     merged.settings = isPlainObject(merged.settings) ? merged.settings : {};
     merged.settings.sections = isPlainObject(merged.settings.sections) ? merged.settings.sections : {};
+    merged.settings.acceptMessages =
+      merged.settings.acceptMessages !== undefined ? Boolean(merged.settings.acceptMessages) : false;
+    merged.settings.rejectMessageText =
+      String(merged.settings.rejectMessageText || "").trim() ||
+      "Incoming message requests are currently closed and rejected.";
     const rawAuth = isPlainObject(merged.settings.adminAuth) ? merged.settings.adminAuth : {};
     merged.settings.adminAuth = {
       username: String(rawAuth.username || "syedriyan").trim() || "syedriyan",
@@ -380,6 +385,17 @@
   }
 
   async function addMessage(entry) {
+    const latest = await loadData();
+    if (latest?.data?.settings?.acceptMessages === false) {
+      return {
+        ok: false,
+        rejected: true,
+        reason:
+          latest.data.settings.rejectMessageText ||
+          "Incoming message requests are currently closed and rejected."
+      };
+    }
+
     const msg = {
       id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       name: String(entry.name || "").trim(),
@@ -397,18 +413,40 @@
     const hasServer = await isServerAvailable();
     if (hasServer) {
       try {
-        await fetch("/api/messages", {
+        const res = await fetch("/api/messages", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(msg)
         });
+        if (res.status === 403) {
+          writeLocalMessages(current);
+          return {
+            ok: false,
+            rejected: true,
+            reason: "Incoming message requests are currently closed and rejected."
+          };
+        }
       } catch {
         // Ignore
       }
     }
 
     broadcastUpdate("messages-updated", updated);
-    return msg;
+    return { ok: true, rejected: false, message: msg };
+  }
+
+  async function clearAllMessages() {
+    writeLocalMessages([]);
+    const hasServer = await isServerAvailable();
+    if (hasServer) {
+      try {
+        await fetch("/api/messages", { method: "DELETE" });
+      } catch {
+        // Ignore
+      }
+    }
+    broadcastUpdate("messages-updated", []);
+    return [];
   }
 
   async function toggleMessageRead(id, readState) {
@@ -517,6 +555,7 @@
     saveDataJsToDisk,
     loadMessages,
     addMessage,
+    clearAllMessages,
     toggleMessageRead,
     deleteMessage,
     subscribe

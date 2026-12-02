@@ -445,9 +445,24 @@
         <div class="admin-page-header">
           <div>
             <h1>Messages Inbox</h1>
-            <p>Messages submitted by visitors through the User Panel's Contact Form appear here.</p>
+            <p>Manage incoming visitor requests from the User Panel's Contact Form.</p>
           </div>
-          <button type="button" class="btn btn-secondary" id="refresh-messages-btn">Refresh Inbox</button>
+          <div class="btn-group-row">
+            <button type="button" class="btn btn-danger" id="reject-all-messages-btn">Reject &amp; Clear All Requests</button>
+            <button type="button" class="btn btn-secondary" id="refresh-messages-btn">Refresh Inbox</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2>Incoming Request Controls</h2>
+          <label class="toggle-row">
+            <input type="checkbox" id="setting-reject-messages" />
+            <span>Reject all incoming Contact Form requests on the User Panel</span>
+          </label>
+          <div class="field">
+            <label for="setting-reject-message-text">Rejection Notice Shown to Visitors</label>
+            <input type="text" id="setting-reject-message-text" placeholder="Incoming message requests are currently closed and rejected." />
+          </div>
         </div>
 
         <div class="repeater-list" id="messages-list"></div>

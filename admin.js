@@ -818,7 +818,42 @@
     });
   }
 
+  function bindMessageControls() {
+    const settings = (draft.settings = draft.settings || {});
+    const rejectCb = $("setting-reject-messages");
+    const rejectText = $("setting-reject-message-text");
+    const rejectAllBtn = $("reject-all-messages-btn");
+
+    if (rejectCb) {
+      rejectCb.checked = settings.acceptMessages === false;
+      rejectCb.onchange = () => {
+        settings.acceptMessages = !rejectCb.checked;
+        setDirty(true);
+      };
+    }
+
+    if (rejectText) {
+      rejectText.value =
+        settings.rejectMessageText || "Incoming message requests are currently closed and rejected.";
+      rejectText.oninput = () => {
+        settings.rejectMessageText = rejectText.value;
+        setDirty(true);
+      };
+    }
+
+    if (rejectAllBtn) {
+      rejectAllBtn.onclick = async () => {
+        settings.acceptMessages = false;
+        if (rejectCb) rejectCb.checked = true;
+        messages = await store.clearAllMessages();
+        renderMessages();
+        await handleSaveAll("All requests cleared and incoming requests rejected!");
+      };
+    }
+  }
+
   function renderMessages() {
+    bindMessageControls();
     const list = $("messages-list");
     const badge = $("unread-badge");
     const unread = messages.filter((m) => !m.read).length;
@@ -833,12 +868,17 @@
 
     if (messages.length === 0) {
       const empty = createEl("div", "admin-card");
-      empty.appendChild(createEl("h2", "", "No messages yet"));
+      const isRejected = draft.settings?.acceptMessages === false;
+      empty.appendChild(
+        createEl("h2", "", isRejected ? "All incoming requests are rejected" : "No messages yet")
+      );
       empty.appendChild(
         createEl(
           "p",
           "field-help",
-          "When someone fills out the Quick Message form in the User Panel, it will show up right here."
+          isRejected
+            ? "Visitors cannot submit requests through the User Panel Contact Form while rejection mode is enabled."
+            : "When someone fills out the Quick Message form in the User Panel, it will show up right here."
         )
       );
       list.appendChild(empty);

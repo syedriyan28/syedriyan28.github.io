@@ -155,6 +155,17 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === "/api/messages" && req.method === "POST") {
     try {
+      const siteData = readSiteDataFromDisk();
+      if (siteData?.settings?.acceptMessages === false) {
+        return sendJson(res, 403, {
+          ok: false,
+          rejected: true,
+          error:
+            siteData?.settings?.rejectMessageText ||
+            "Incoming message requests are currently closed and rejected."
+        });
+      }
+
       const msg = await readBody(req);
       const list = readMessagesFromDisk();
       const entry = {
@@ -172,6 +183,11 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
+  }
+
+  if (pathname === "/api/messages" && req.method === "DELETE") {
+    writeMessagesToDisk([]);
+    return sendJson(res, 200, { ok: true, messages: [] });
   }
 
   if (pathname.startsWith("/api/messages/") && req.method === "PATCH") {

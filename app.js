@@ -156,6 +156,31 @@
       contactLeadEl.textContent = settings.contactLead;
     }
 
+    // Contact form incoming requests acceptance / rejection
+    const acceptMessages = settings.acceptMessages !== false;
+    const rejectedNotice = $("contact-rejected-notice");
+    const rejectedText = $("contact-rejected-text");
+    const formFields = $("contact-form-fields");
+    const formHint = $("contact-form-hint");
+    const contactForm = $("contact-form");
+
+    if (rejectedNotice && formFields) {
+      rejectedNotice.hidden = acceptMessages;
+      formFields.hidden = !acceptMessages;
+    }
+    if (formHint) {
+      formHint.hidden = !acceptMessages;
+    }
+    if (rejectedText) {
+      rejectedText.textContent =
+        settings.rejectMessageText || "Incoming message requests are currently closed and rejected.";
+    }
+    if (contactForm) {
+      contactForm.querySelectorAll("input, textarea, button").forEach((el) => {
+        el.disabled = !acceptMessages;
+      });
+    }
+
     const footerTagline = $("footer-tagline");
     if (footerTagline) {
       footerTagline.textContent =
@@ -455,13 +480,24 @@
     if (!form) return;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (data?.settings?.acceptMessages === false) {
+        showToast(
+          data.settings.rejectMessageText || "Incoming message requests are currently closed and rejected."
+        );
+        return;
+      }
+
       const name = $("sender-name").value.trim();
       const email = $("sender-email")?.value.trim() || "";
       const subject = $("sender-subject").value.trim();
       const message = $("sender-message").value.trim();
 
       if (store) {
-        await store.addMessage({ name, email, subject, message });
+        const res = await store.addMessage({ name, email, subject, message });
+        if (res && res.rejected) {
+          showToast(res.reason || "Incoming message requests are rejected.");
+          return;
+        }
         form.reset();
         showToast("Message sent to Admin Inbox!");
       } else {
