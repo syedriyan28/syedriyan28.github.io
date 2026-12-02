@@ -981,29 +981,9 @@ a {
   }
 }
 
-/* Panel Switch & Dynamic Controls */
+/* Dynamic Controls */
 [hidden] {
   display: none !important;
-}
-
-.panel-switch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 0.44rem 0.78rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.panel-switch-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--surface-hover);
 }
 
 .announcement-bar {
@@ -1066,26 +1046,7 @@ a {
   font-size: 0.9rem;
 }
 
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 1.15rem;
-}
-
-.footer-admin-link {
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.footer-admin-link:hover {
-  color: var(--accent);
-}
-
 @media (max-width: 520px) {
-  .panel-switch-btn span {
-    display: none;
-  }
-
   .contact-form-actions {
     grid-template-columns: 1fr;
   }
