@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Personal Website Configuration for Mohammed Syed Riyan
  * Populated from LinkedIn Profile PDF (Profile.pdf) & GitHub/JNNCE details.
  */
@@ -14,8 +14,8 @@ window.SITE_DATA = {
   headline:
     "Information Science Engineer at JNNCE Shimoga focused on cybersecurity, ethical hacking, risk management, cloud computing, and AI.",
   about: [
-    "I am Mohammed Syed Riyan, a driven cybersecurity and software engineering enthusiast pursuing a Bachelor of Engineering (BE) in Information Science at Jawaharlal Nehru National College of Engineering (JNNCE), Shimoga, after completing my Diploma in Computer Science from Sahyadri Polytechnic College (2022â€“2025).",
-    "As a Project Intern at Eduphoenix Solutions in Bengaluru, I have built hands-on experience in vulnerability assessments, ethical hacking, cyber risk management, and security protocol developmentâ€”backed by programming foundations in Python, Java, C, and HTML.",
+    "I am Mohammed Syed Riyan, a driven cybersecurity and software engineering enthusiast pursuing a Bachelor of Engineering (BE) in Information Science at Jawaharlal Nehru National College of Engineering (JNNCE), Shimoga, after completing my Diploma in Computer Science from Sahyadri Polytechnic College (2022–2025).",
+    "As a Project Intern at Eduphoenix Solutions in Bengaluru, I have built hands-on experience in vulnerability assessments, ethical hacking, cyber risk management, and security protocol development—backed by programming foundations in Python, Java, C, and HTML.",
     "Alongside my technical work, I serve as Managing Director at Karnataka Auto Consultant in Shivamogga and communicate fluently across English, Hindi, and Kannada to collaborate effectively with diverse teams."
   ],
   contact: {
@@ -88,7 +88,7 @@ window.SITE_DATA = {
   ],
   experience: [
     {
-      period: "January 2025 â€“ Present",
+      period: "January 2025 – Present",
       title: "Project Intern",
       organization: "Eduphoenix Solutions",
       location: "Bengaluru, Karnataka, India",
@@ -96,7 +96,7 @@ window.SITE_DATA = {
         "Cybersecurity project intern developing practical skills in vulnerability assessments, ethical hacking, cyber risk management, and security protocol development."
     },
     {
-      period: "April 2022 â€“ Present",
+      period: "April 2022 – Present",
       title: "Managing Director",
       organization: "Karnataka Auto Consultant",
       location: "Shivamogga, Karnataka, India",
@@ -104,9 +104,9 @@ window.SITE_DATA = {
         "Leading operations, client consultation, and business management in Shivamogga."
     },
     {
-      period: "September 2025 â€“ Present",
+      period: "September 2025 – Present",
       title: "Engineering Student (BE, Information Science)",
-      organization: "Jawaharlal Nehru National College of Engineering (JNNCE) Â· VTU",
+      organization: "Jawaharlal Nehru National College of Engineering (JNNCE) · VTU",
       location: "Shimoga, Karnataka, India",
       summary:
         "Pursuing Bachelor of Engineering in Information Science under Visvesvaraya Technological University."
@@ -114,13 +114,13 @@ window.SITE_DATA = {
   ],
   education: [
     {
-      period: "September 2025 â€“ December 2027",
+      period: "September 2025 – December 2027",
       degree: "Bachelor of Engineering (BE), Information Science",
       institution: "Jawaharlal Nehru National College of Engineering (JNNCE)",
       location: "Shimoga, Karnataka, India"
     },
     {
-      period: "2022 â€“ 2025",
+      period: "2022 – 2025",
       degree: "Diploma, Computer Science",
       institution: "Sahyadri Polytechnic College",
       location: "Karnataka, India"
@@ -170,9 +170,10 @@ window.SITE_DATA = {
     },
     contactLead:
       "Whether you want to collaborate on a project, discuss cybersecurity or software engineering, or reach out professionally, feel free to send a note.",
+    revision: 2,
     acceptMessages: true,
     rejectMessageText: "Incoming message requests are currently closed and rejected.",
-    footerText: "Software & Cybersecurity Engineer Â· JNNCE, Shimoga.",
+    footerText: "Software & Cybersecurity Engineer · JNNCE, Shimoga.",
     adminAuth: {
       username: "syedriyan",
       email: "syedriyan@gmail.com",

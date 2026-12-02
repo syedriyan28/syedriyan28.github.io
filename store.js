@@ -44,8 +44,15 @@
     merged.contact = isPlainObject(merged.contact) ? merged.contact : {};
     merged.settings = isPlainObject(merged.settings) ? merged.settings : {};
     merged.settings.sections = isPlainObject(merged.settings.sections) ? merged.settings.sections : {};
-    merged.settings.acceptMessages =
-      merged.settings.acceptMessages !== undefined ? Boolean(merged.settings.acceptMessages) : true;
+    const baseRevision = Number(BASELINE_DATA?.settings?.revision || 0);
+    const savedRevision = Number(raw?.settings?.revision || 0);
+    if (baseRevision > savedRevision && BASELINE_DATA?.settings?.acceptMessages !== undefined) {
+      merged.settings.acceptMessages = Boolean(BASELINE_DATA.settings.acceptMessages);
+      merged.settings.revision = baseRevision;
+    } else {
+      merged.settings.acceptMessages =
+        merged.settings.acceptMessages !== undefined ? Boolean(merged.settings.acceptMessages) : true;
+    }
     merged.settings.rejectMessageText =
       String(merged.settings.rejectMessageText || "").trim() ||
       "Incoming message requests are currently closed and rejected.";
