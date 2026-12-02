@@ -14,9 +14,15 @@
   <!-- Admin Login Overlay -->
   <div class="pin-overlay" id="login-overlay">
     <form class="pin-card" id="admin-login-form">
-      <div class="pin-badge">Admin Access</div>
-      <h2>Admin Panel Sign In</h2>
-      <p>Sign in with your Gmail or username and password to manage the User Panel.</p>
+      <div class="login-header">
+        <div class="login-avatar" id="login-avatar">
+          <img id="login-photo" src="./assets/profile-photo.jpg" alt="Profile Photo" />
+          <span class="login-avatar-fallback" id="login-photo-fallback">MSR</span>
+        </div>
+        <div class="pin-badge">Admin Access</div>
+        <h2>Admin Panel Sign In</h2>
+        <p>Sign in with your Gmail or username and password to manage the User Panel.</p>
+      </div>
       <div class="field">
         <label for="login-identifier">Gmail or Username</label>
         <input type="text" id="login-identifier" autocomplete="username" placeholder="Enter Your Email" required />

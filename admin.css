@@ -26,6 +26,50 @@
   box-shadow: var(--shadow-md);
 }
 
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.login-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid var(--accent);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.login-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.login-avatar-fallback {
+  display: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.login-avatar.no-photo img {
+  display: none;
+}
+
+.login-avatar.no-photo .login-avatar-fallback {
+  display: block;
+}
+
 .pin-badge {
   display: inline-block;
   font-family: var(--font-mono);

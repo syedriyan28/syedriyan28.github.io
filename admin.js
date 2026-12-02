@@ -1053,10 +1053,29 @@
     }
   }
 
+  function updateLoginPhoto() {
+    const img = $("login-photo");
+    const box = $("login-avatar");
+    const fallback = $("login-photo-fallback");
+    if (fallback) fallback.textContent = draft.initials || "ME";
+    if (!img || !box) return;
+
+    img.onerror = () => box.classList.add("no-photo");
+    if (draft.photoUrl) {
+      box.classList.remove("no-photo");
+      img.src = draft.photoUrl;
+      img.alt = draft.name || "Profile Photo";
+    } else {
+      box.classList.add("no-photo");
+      img.removeAttribute("src");
+    }
+  }
+
   function setWorkspaceVisible(visible) {
     const overlay = $("login-overlay");
     const topbar = $("admin-topbar");
     const layout = $("admin-layout");
+    if (!visible) updateLoginPhoto();
     if (overlay) overlay.hidden = visible;
     if (topbar) topbar.hidden = !visible;
     if (layout) layout.hidden = !visible;
