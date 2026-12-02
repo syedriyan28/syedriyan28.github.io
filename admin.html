@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Personal Website Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Admin Login Overlay -->
+  <div class="pin-overlay" id="login-overlay">
+    <form class="pin-card" id="admin-login-form">
+      <div class="pin-badge">Admin Access</div>
+      <h2>Admin Panel Sign In</h2>
+      <p>Sign in with your Gmail or username and password to manage the User Panel.</p>
+      <div class="field">
+        <label for="login-identifier">Gmail or Username</label>
+        <input type="text" id="login-identifier" autocomplete="username" placeholder="syedriyan@gmail.com" required />
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="password-input-wrap">
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="Enter your password" required />
+          <button type="button" class="mini-btn password-toggle-btn" id="login-password-toggle" aria-label="Show password">Show</button>
+        </div>
+      </div>
+      <p class="pin-error" id="login-error" hidden>Invalid Gmail/username or password. Please try again.</p>
+      <div class="pin-actions">
+        <button type="submit" class="btn btn-primary btn-full">Sign In to Admin Panel</button>
+        <a href="index.html" class="btn btn-secondary btn-full">Back to User Panel</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Admin Top Bar -->
+  <header class="admin-topbar" id="admin-topbar" hidden>
+    <div class="admin-topbar-left">
+      <button type="button" class="icon-btn admin-mobile-nav-btn" id="admin-mobile-nav-btn" aria-label="Toggle admin menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="admin-brand">
+        <span class="admin-brand-dot"></span>
+        <div>
+          <strong>Admin Panel</strong>
+          <span class="admin-brand-sub" id="storage-mode-badge">Checking sync mode...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-topbar-right">
+      <span class="save-state-pill" id="save-state-pill">All changes saved</span>
+      <button type="button" class="btn btn-primary" id="save-all-btn">Save &amp; Update User Panel</button>
+      <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="open-user-panel-btn">
+        Open User Panel &nearr;
+      </a>
+      <button type="button" class="btn btn-ghost" id="admin-logout-btn" title="Lock and sign out of Admin Panel">Log Out</button>
+      <button type="button" class="icon-btn" id="admin-theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-layout" id="admin-layout" hidden>
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin Navigation">
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav-item is-active" data-tab="overview">
+          <span>Overview &amp; Live Preview</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="profile">
+          <span>Profile &amp; About</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="contact">
+          <span>Contact &amp; Highlights</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="skills">
+          <span>Skills</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="certifications">
+          <span>Certifications</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="timeline">
+          <span>Experience &amp; Education</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="projects">
+          <span>Projects</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="appearance">
+          <span>Appearance &amp; Sections</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="messages">
+          <span>Messages Inbox</span>
+          <span class="nav-count-badge" id="unread-badge" hidden>0</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-tab="backup">
+          <span>Security &amp; Backup</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="index.html" class="btn btn-ghost btn-full">&larr; Go to User Panel</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main" id="admin-main">
+      <!-- Tab: Overview -->
+      <section class="admin-tab is-active" id="tab-overview">
+        <div class="admin-page-header">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p>Manage everything displayed on the User Panel. Changes sync immediately when saved.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="refresh-preview-btn">Refresh Preview</button>
+        </div>
+
+        <div class="stats-grid" id="overview-stats"></div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2>Live User Panel Preview</h2>
+              <p>Shows how visitors currently see your website (`index.html`).</p>
+            </div>
+            <a href="index.html" target="_blank" rel="noopener noreferrer" class="mini-btn">Open Fullscreen &nearr;</a>
+          </div>
+          <div class="preview-frame-wrap">
+            <iframe id="user-panel-preview" title="User Panel Live Preview" src="index.html"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Profile & About -->
+      <section class="admin-tab" id="tab-profile">
+        <div class="admin-page-header">
+          <div>
+            <h1>Profile &amp; About</h1>
+            <p>Update your personal identity, photo, headline, and bio paragraphs.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <h2>Identity Details</h2>
+            <div class="field-row">
+              <div class="field">
+                <label for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" />
+              </div>
+              <div class="field">
+                <label for="prof-short-name">Short Name</label>
+                <input type="text" id="prof-short-name" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="prof-initials">Initials (Fallback Avatar)</label>
+                <input type="text" id="prof-initials" maxlength="5" />
+              </div>
+              <div class="field">
+                <label for="prof-role">Role / Title</label>
+                <input type="text" id="prof-role" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="prof-affiliation">Affiliation / College / Company</label>
+                <input type="text" id="prof-affiliation" />
+              </div>
+              <div class="field">
+                <label for="prof-location">Location</label>
+                <input type="text" id="prof-location" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prof-availability">Availability Status Pill</label>
+              <input type="text" id="prof-availability" />
+            </div>
+
+            <div class="field">
+              <label for="prof-headline">Hero Headline</label>
+              <textarea id="prof-headline" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2>Profile Photo</h2>
+            <div class="photo-editor">
+              <div class="photo-preview-box">
+                <img id="admin-photo-preview" src="./assets/profile-photo.jpg" alt="Profile preview" />
+                <span class="photo-preview-fallback" id="admin-photo-fallback">MSR</span>
+              </div>
+              <div class="photo-controls">
+                <div class="field">
+                  <label for="prof-photo-url">Photo URL or Relative Path</label>
+                  <input type="text" id="prof-photo-url" placeholder="./assets/profile-photo.jpg" />
+                </div>
+                <div class="photo-btn-row">
+                  <label class="btn btn-secondary file-upload-label">
+                    Upload Image
+                    <input type="file" id="prof-photo-file" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="btn btn-ghost" id="prof-photo-clear">Remove Photo</button>
+                </div>
+                <p class="field-help">Uploaded photos are compressed and saved so they display immediately in the User Panel.</p>
+              </div>
+            </div>
+
+            <hr class="admin-divider" />
+
+            <div class="admin-card-head">
+              <h2>About Paragraphs</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-about-btn">+ Add Paragraph</button>
+            </div>
+            <div class="repeater-list" id="about-editor-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Contact & Highlights -->
+      <section class="admin-tab" id="tab-contact">
+        <div class="admin-page-header">
+          <div>
+            <h1>Contact, Links &amp; Highlights</h1>
+            <p>Edit your email, phone, social profiles, resume link, and summary card highlights.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <h2>Contact &amp; Social Links</h2>
+            <div class="field">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" />
+            </div>
+            <div class="field">
+              <label for="contact-phone">Phone Number</label>
+              <input type="text" id="contact-phone" />
+            </div>
+            <div class="field">
+              <label for="contact-github-url">GitHub URL</label>
+              <input type="url" id="contact-github-url" placeholder="https://github.com/..." />
+            </div>
+            <div class="field">
+              <label for="contact-linkedin-url">LinkedIn URL</label>
+              <input type="url" id="contact-linkedin-url" placeholder="https://www.linkedin.com/in/..." />
+            </div>
+            <div class="field">
+              <label for="contact-resume-url">Resume / CV URL</label>
+              <input type="text" id="contact-resume-url" placeholder="./assets/Profile.pdf" />
+            </div>
+            <div class="field">
+              <label for="contact-lead-input">Contact Section Intro</label>
+              <textarea id="contact-lead-input" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="footer-text-input">Footer Tagline</label>
+              <input type="text" id="footer-text-input" />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h2>Profile Card Highlights</h2>
+                <p>Shown inside the Quick Profile Summary card on the Hero section.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-highlight-btn">+ Add Highlight</button>
+            </div>
+            <div class="repeater-list" id="highlights-editor-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Skills -->
+      <section class="admin-tab" id="tab-skills">
+        <div class="admin-page-header">
+          <div>
+            <h1>Skills &amp; Technical Toolkit</h1>
+            <p>Add skill categories and comma-separated skills for each group.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="add-skill-group-btn">+ Add Skill Category</button>
+        </div>
+
+        <div class="repeater-grid" id="skills-editor-list"></div>
+      </section>
+
+      <!-- Tab: Certifications -->
+      <section class="admin-tab" id="tab-certifications">
+        <div class="admin-page-header">
+          <div>
+            <h1>Certifications</h1>
+            <p>Manage verified credentials and badges displayed on the User Panel.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="add-cert-btn">+ Add Certification</button>
+        </div>
+
+        <div class="repeater-grid" id="certs-editor-list"></div>
+      </section>
+
+      <!-- Tab: Experience & Education -->
+      <section class="admin-tab" id="tab-timeline">
+        <div class="admin-page-header">
+          <div>
+            <h1>Experience &amp; Education</h1>
+            <p>Edit work history, internships, roles, and academic background.</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h2>Experience</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="add-exp-btn">+ Add Experience</button>
+          </div>
+          <div class="repeater-list" id="exp-editor-list"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h2>Education</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="add-edu-btn">+ Add Education</button>
+          </div>
+          <div class="repeater-list" id="edu-editor-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Projects -->
+      <section class="admin-tab" id="tab-projects">
+        <div class="admin-page-header">
+          <div>
+            <h1>Projects Portfolio</h1>
+            <p>Add, edit, or remove projects. Categories automatically create filter buttons on the User Panel.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="add-project-btn">+ Add Project</button>
+        </div>
+
+        <div class="repeater-list" id="projects-editor-list"></div>
+      </section>
+
+      <!-- Tab: Appearance & Sections -->
+      <section class="admin-tab" id="tab-appearance">
+        <div class="admin-page-header">
+          <div>
+            <h1>Appearance, Banner &amp; Sections</h1>
+            <p>Customize theme, accent color, announcement banner, and show/hide or rename sections on the User Panel.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <h2>Theme &amp; Accent Color</h2>
+            <div class="field">
+              <label for="setting-default-theme">Default Site Theme</label>
+              <select id="setting-default-theme">
+                <option value="light">Light Sky &amp; Crisp White</option>
+                <option value="dark">Dark Mode</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="setting-accent-color">Primary Accent Color</label>
+              <div class="color-picker-row">
+                <input type="color" id="setting-accent-color" value="#0284c7" />
+                <input type="text" id="setting-accent-hex" value="#0284c7" maxlength="7" />
+              </div>
+              <div class="color-presets" id="accent-presets">
+                <button type="button" class="color-swatch" data-color="#0284c7" style="--swatch:#0284c7" title="Sky Blue"></button>
+                <button type="button" class="color-swatch" data-color="#059669" style="--swatch:#059669" title="Emerald"></button>
+                <button type="button" class="color-swatch" data-color="#4f46e5" style="--swatch:#4f46e5" title="Indigo"></button>
+                <button type="button" class="color-swatch" data-color="#7c3aed" style="--swatch:#7c3aed" title="Violet"></button>
+                <button type="button" class="color-swatch" data-color="#e11d48" style="--swatch:#e11d48" title="Rose"></button>
+                <button type="button" class="color-swatch" data-color="#d97706" style="--swatch:#d97706" title="Amber"></button>
+              </div>
+            </div>
+
+            <hr class="admin-divider" />
+
+            <h2>Hero Visibility Options</h2>
+            <label class="toggle-row">
+              <input type="checkbox" id="setting-show-availability" />
+              <span>Show Availability Status Pill in Hero</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="setting-show-profile-card" />
+              <span>Show Quick Profile Summary Card in Hero</span>
+            </label>
+          </div>
+
+          <div class="admin-card">
+            <h2>Announcement Banner</h2>
+            <p class="field-help">Display a top banner across the User Panel for important updates or hiring status.</p>
+            <label class="toggle-row">
+              <input type="checkbox" id="setting-show-announcement" />
+              <span>Enable Top Announcement Banner</span>
+            </label>
+            <div class="field">
+              <label for="setting-announcement-text">Banner Message</label>
+              <input type="text" id="setting-announcement-text" placeholder="e.g. Available for Summer 2026 Internships!" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="setting-announcement-link-text">Link Label (Optional)</label>
+                <input type="text" id="setting-announcement-link-text" placeholder="e.g. Contact Me" />
+              </div>
+              <div class="field">
+                <label for="setting-announcement-link-url">Link URL</label>
+                <input type="text" id="setting-announcement-link-url" placeholder="#contact" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2>Section Visibility &amp; Headings</h2>
+          <p class="field-help">Turn sections on or off and customize their kicker and heading text.</p>
+          <div class="repeater-grid" id="sections-settings-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Messages Inbox -->
+      <section class="admin-tab" id="tab-messages">
+        <div class="admin-page-header">
+          <div>
+            <h1>Messages Inbox</h1>
+            <p>Messages submitted by visitors through the User Panel's Contact Form appear here.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="refresh-messages-btn">Refresh Inbox</button>
+        </div>
+
+        <div class="repeater-list" id="messages-list"></div>
+      </section>
+
+      <!-- Tab: Security & Backup -->
+      <section class="admin-tab" id="tab-backup">
+        <div class="admin-page-header">
+          <div>
+            <h1>Security, Login Credentials &amp; Backup</h1>
+            <p>Change your Admin Panel username, Gmail, and password, write directly to <code>data.js</code>, or import/export backups.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <form class="admin-card" id="credentials-form">
+            <h2>Admin Login Credentials</h2>
+            <p class="field-help" id="cred-status-text">Update the username, Gmail address, or password used to sign in to this Admin Panel.</p>
+            <div class="field">
+              <label for="cred-username">Username</label>
+              <input type="text" id="cred-username" autocomplete="username" placeholder="syedriyan" required />
+            </div>
+            <div class="field">
+              <label for="cred-email">Gmail / Login Email</label>
+              <input type="email" id="cred-email" autocomplete="email" placeholder="syedriyan@gmail.com" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="cred-new-password">New Password (optional)</label>
+                <input type="password" id="cred-new-password" autocomplete="new-password" placeholder="Leave blank to keep current" />
+              </div>
+              <div class="field">
+                <label for="cred-confirm-password">Confirm New Password</label>
+                <input type="password" id="cred-confirm-password" autocomplete="new-password" placeholder="Re-enter new password" />
+              </div>
+            </div>
+            <p class="field-help">Minimum 6 characters if changing password.</p>
+            <div class="btn-group-row">
+              <button type="submit" class="btn btn-primary" id="save-credentials-btn">Update Login Credentials</button>
+            </div>
+          </form>
+
+          <div class="admin-card">
+            <h2>Persist &amp; Backup Data</h2>
+            <p class="field-help">Save a permanent <code>data.js</code> file (useful when opening HTML directly without the Node server) or export/import JSON.</p>
+            <div class="backup-actions">
+              <button type="button" class="btn btn-primary" id="export-data-js-btn">Save / Download data.js</button>
+              <button type="button" class="btn btn-secondary" id="export-json-btn">Export JSON Backup</button>
+              <label class="btn btn-secondary file-upload-label">
+                Import JSON Backup
+                <input type="file" id="import-json-file" accept=".json,application/json" hidden />
+              </label>
+              <button type="button" class="btn btn-danger" id="reset-defaults-btn">Reset All to Defaults</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
