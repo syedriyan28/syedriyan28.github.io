@@ -170,7 +170,7 @@ window.SITE_DATA = {
     },
     contactLead:
       "Whether you want to collaborate on a project, discuss cybersecurity or software engineering, or reach out professionally, feel free to send a note.",
-    acceptMessages: false,
+    acceptMessages: true,
     rejectMessageText: "Incoming message requests are currently closed and rejected.",
     footerText: "Software & Cybersecurity Engineer Â· JNNCE, Shimoga.",
     adminAuth: {

@@ -45,7 +45,7 @@
     merged.settings = isPlainObject(merged.settings) ? merged.settings : {};
     merged.settings.sections = isPlainObject(merged.settings.sections) ? merged.settings.sections : {};
     merged.settings.acceptMessages =
-      merged.settings.acceptMessages !== undefined ? Boolean(merged.settings.acceptMessages) : false;
+      merged.settings.acceptMessages !== undefined ? Boolean(merged.settings.acceptMessages) : true;
     merged.settings.rejectMessageText =
       String(merged.settings.rejectMessageText || "").trim() ||
       "Incoming message requests are currently closed and rejected.";
